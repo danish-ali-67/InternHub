@@ -1,6 +1,7 @@
 
 import express from "express";
 import authMiddleware from "../middlewares/authMiddleware.js";
+import { updateProfile } from "../controllers/userController.js";
 
 const router = express.Router();
 
@@ -12,5 +13,7 @@ router.get("/me", authMiddleware, (req, res) => {
     user: req.user,
   });
 });
+
+router.patch("/profile", authMiddleware, updateProfile); // connects the updateProfile controller to the /profile route
 
 export default router;
