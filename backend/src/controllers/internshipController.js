@@ -122,17 +122,18 @@ export const getAllInternships = async (req, res) => {
         }
 
     const skip = (page - 1) * limit;
+    // Log the total number of documents and the number of open internships
     console.log("Total documents:", await Internship.countDocuments());
 
-console.log(
-  "Open internships:",
-  await Internship.countDocuments({ status: "open" })
-);
+    console.log(
+      "Open internships:",
+       await Internship.countDocuments({ status: "open" })
+    );
 
-console.log(
-  "Sample documents:",
-  await Internship.find().select("title status")
-);
+    console.log(
+      "Sample documents:",
+      await Internship.find().select("title status")
+    );
 
         const internships = await Internship.find(filter)
             .sort({ createdAt: -1 })

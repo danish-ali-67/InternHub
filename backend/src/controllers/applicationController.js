@@ -84,3 +84,128 @@ export const applyToInternship = async (req, res) => {
     });
   }
 };
+
+export const getMyApplications = async (req, res) => { 
+
+  try {
+    const studentId = req.user.userId;
+    const applications = await Application.find({ student: studentId })
+      .populate("internship", "title company stipend location")
+      .sort({ createdAt: -1 }); // Sort applications by most recent first
+
+    return res.status(200).json({
+      success: true,
+      message: "Applications fetched successfully.",
+      count: applications.length, // how many applications the logged-in student has submitted.
+      applications, 
+    });
+  } catch (error) {
+    console.error("Error fetching applications:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Server error. Please try again later.",
+    });
+  }
+};
+
+export const getRecruiterApplicants = async (req, res) => {
+  try {
+    // 1. Get logged-in recruiter's ID
+    const recruiterId = req.user.userId;
+    // 2. Find all internships posted by this recruiter
+    const internships = await Internship.find(
+      { postedBy: recruiterId },
+
+     ).select("_id");
+     // 3. Extract all internship IDs
+     const internshipIds = internships.map(
+      (internship) => internship._id
+     );
+      // 4. Find applications submitted for those internships
+     const applications = await Application.find({
+       internship: { $in: internshipIds },
+     })
+      .populate("student", "name email")
+      .populate("internship", "title company")
+      .sort({ createdAt: -1 }); // Sort applications by most recent first
+
+      // 5. Send response
+    return res.status(200).json({
+      success: true,
+      message: "Applicants fetched successfully.",
+      count: applications.length,
+      applications,
+    });
+  } catch (error) {
+    console.error("Error fetching applicants:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Server error. Please try again later.",
+    });
+  }
+};
+
+export const updateApplicationStatus = async (req, res) =>{
+  try {
+    // 1. Get application ID and new status
+    const applicationId = req.params.id;
+    const { status } = req.body;
+
+    // 2. Find application by ID
+    const application = await Application.findById(applicationId);
+
+    if (!application) {
+      return res.status(404).json({
+        success: false,
+        message: "Application not found.",
+      });
+    }
+    // find the internship 
+    const internship = await Internship.findById(
+      application.internship
+    );
+
+    if (!internship) {
+      return res.status(404).json({
+        success: false,
+        message: "Associated internship not found.",
+      });
+     }
+      // 4. verify recruiter owneershio
+      if (internship.postedBy.toString() !== req.user.userId) {
+        return res.status(403).json({
+          success: false,
+          message: "Access denied. You can only update applications for your own internships.",
+        });
+      }
+      // validate status
+      const validStatuses = ["pending", "accepted", "rejected", "shortlisted"];
+      
+
+      if (!validStatuses.includes(status)) {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid application status.",
+        });
+      }
+      // 6. Update application status
+      application.status = status;
+      await application.save();
+      // 7. Send response
+
+      return res.status(200).json({
+        success: true,
+        message: "Application status updated successfully.",
+        application,
+      });
+
+  } catch (error) {
+    console.error("Error updating application status:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Server error. Please try again later.",
+    });
+  }
+};
