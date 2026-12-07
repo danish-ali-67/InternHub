@@ -42,6 +42,17 @@ export const recruiterOnly = (req, res, next) => {
 
     next();
 };
+// check if the user is a student
+export const studentOnly = (req, res, next) => {
+  if (req.user.role !== "student") {
+    return res.status(403).json({
+      success: false,
+      message: "Access denied. Students only.",
+    });
+  }
+
+  next();
+};
 
 // export default authMiddleware;
 export default protect;

@@ -5,6 +5,7 @@ import cors from "cors";
 import connectDB from "./src/config/db.js";
 import authRoutes from "./src/routes/authRoutes.js";
 import internshipRoutes from "./src/routes/internshipRoutes.js";
+import applicationRoutes from "./src/routes/applicationRoutes.js";
 
 // const express = require("express");
 // const dotenv = require("dotenv");
@@ -26,6 +27,8 @@ const PORT = process.env.PORT || 5000;
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/internships", internshipRoutes); 
+
+app.use("/api/internships", applicationRoutes);
 
 app.get("/", (req, res) =>
 {

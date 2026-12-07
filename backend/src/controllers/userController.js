@@ -57,7 +57,7 @@ export const updateProfile = async (req, res) => {
       user.resume = resume;
     }
 
-    await user.save(); // Save the updated user document
+    await user.save(); // Save the updated to mongoDB database
 
     res.status(200).json({
       success: true,
