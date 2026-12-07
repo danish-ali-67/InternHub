@@ -1,9 +1,46 @@
-
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { getMyApplications } from "../services/api";
 
 function Dashboard() {
   const { user } = useAuth();
+  const [applications, setApplications] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+
+  useEffect(() => {
+    const fetchApplications = async () => {
+      try {
+        const data = await getMyApplications();
+        setApplications(data.applications);
+      } catch (error) {
+        setError(error.message || "Failed to load applications.");
+      } finally {
+        // You can set a loading state to false here if you have one
+        setLoading(false);
+      }
+    };
+
+    fetchApplications();
+  }, []);
+// add status counts here
+const pendingCount = applications.filter(
+    (app) => app.status === "pending"
+).length;
+
+const shortlistedCount = applications.filter(
+    (app) => app.status === "shortlisted"
+).length;
+
+const rejectedCount = applications.filter(
+    (app) => app.status === "rejected"
+).length;
+
+const acceptedCount = applications.filter(
+    (app) => app.status === "accepted"
+).length;
 
   return (
     <div className="dashboard">
@@ -22,19 +59,60 @@ function Dashboard() {
 
       <div className="dashboard-stats">
         <div className="dashboard-card">
-          <h3>0</h3>
+          <h3>{loading ? "Loading..." : applications.length}</h3>
           <p>Applications</p>
         </div>
 
         <div className="dashboard-card">
-          <h3>0</h3>
-          <p>Saved Internships</p>
+          <h3>{loading ? "..." : pendingCount}</h3>
+          <p>Pending Applications</p>
+        </div>
+
+        <div className="dashboard-card">
+          <h3>{loading ? "..." : shortlistedCount}</h3>
+          <p>Shortlisted</p>
+        </div>
+
+        <div className="dashboard-card">
+          <h3>{loading ? "..." : rejectedCount}</h3>
+          <p>Rejected</p>
+        </div>
+
+        <div className="dashboard-card">
+          <h3>{loading ? "..." : acceptedCount}</h3>
+          <p>Accepted</p>
         </div>
 
         <div className="dashboard-card">
           <h3>{user?.role || "student"}</h3>
           <p>Account Type</p>
         </div>
+      </div>
+
+      <div className="application-history">
+        <h2>My Applications</h2>
+
+        {loading ? (
+           <p>Loading applications...</p>
+        ) : error ? (
+           <p>{error}</p>
+        ) : applications.length === 0 ? (
+           <p>You haven't applied to any internships yet.</p>
+        ) : (
+           applications.map((app) => (
+               <div className="application-card" key={app._id}>
+                   <h3>{app.internship?.title}</h3>
+                   <p>{app.internship?.company}</p>
+                   <p>Location: {app.internship?.location}</p>
+                   <p>Stipend: ₹{app.internship?.stipend}</p>
+                   <p>
+                      Status: <span className={`status-badge ${app.status}`}>
+                            {app.status}
+                        </span>
+                   </p>
+               </div>
+            ))
+         )}
       </div>
 
       <div className="dashboard-actions">

@@ -6,6 +6,16 @@ const api = axios.create({
         "Content-Type": "application/json",
     },
 });
+// Automatically attach JWT token to API requests
+api.interceptors.request.use((config) => {
+    const token = localStorage.getItem("token");
+
+    if (token) {
+        config.headers.Authorization = `Bearer ${token}`;
+    }
+
+    return config;
+});
 
 export const registerUser = async (userData) => {
     try {
@@ -27,6 +37,14 @@ export const loginUser = async (credentials) => {
 export const fetchInternships = async () => {
     try {
         const response = await api.get("/internships");
+        return response.data;
+    } catch (error) {
+        throw error.response.data;
+    }
+};
+export const getMyApplications = async () => {
+    try {
+        const response = await api.get("/internships/my-applications");
         return response.data;
     } catch (error) {
         throw error.response.data;
