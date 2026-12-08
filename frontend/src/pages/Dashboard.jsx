@@ -44,17 +44,24 @@ const acceptedCount = applications.filter(
 
   return (
     <div className="dashboard">
-      <div className="dashboard-header">
-        <p className="dashboard-tag">STUDENT DASHBOARD</p>
+      <div className="dashboard-hero">
+        <span className="dashboard-tag">STUDENT DASHBOARD</span>
+        <span className="dashboard-hero-icon">🎓</span>
+      
 
         <h1>
-          Welcome back, {user?.name || "Student"}!
+          Welcome back, {user?.name || "Student"}! 👋
         </h1>
 
+        <h2>Your next opportunity starts here.</h2>
         <p>
-          Your career journey starts here. Discover internships
-          and take the next step toward your goals.
+         Discover exciting internships, track your applications,
+         and take another step toward your dream career.
         </p>
+
+        <Link to="/internships" className="hero-explore-btn">
+           Explore Internships →
+        </Link>
       </div>
 
       <div className="dashboard-stats">
