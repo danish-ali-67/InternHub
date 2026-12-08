@@ -1,21 +1,36 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { fetchInternshipById } from "../services/api";
+import { fetchInternshipById, applyToInternship, getMyApplications } from "../services/api";
 
 function InternshipDetails() {
   const { id } = useParams();
 
+   // Internship data states
   const [internship, setInternship] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  // Application states
+  const [applying, setApplying] = useState(false);
+  const [applicationMessage, setApplicationMessage] = useState("");
+  const [applicationError, setApplicationError] = useState("");
+  const [hasApplied, setHasApplied] = useState(false);
 
   useEffect(() => {
     const loadInternship = async () => {
       try {
         const data = await fetchInternshipById(id);
         setInternship(data.internship);
-      } catch (error) {
-        setError(error.message || "Failed to load internship.");
+        // Check if the user has already applied to this internship
+        const applicationData = await getMyApplications();
+
+        const alreadyApplied = applicationData.applications.some(
+          (app) => app.internship?._id === id
+        );
+
+        setHasApplied(alreadyApplied);
+        setHasApplied(true);
+      } catch {
+        setHasApplied(false);
       } finally {
         setLoading(false);
       }
@@ -23,6 +38,26 @@ function InternshipDetails() {
 
     loadInternship();
   }, [id]);
+
+  const handleApply = async () => {
+  setApplying(true);
+  setApplicationMessage("");
+  setApplicationError("");
+
+  try {
+    const data = await applyToInternship(internship._id);
+
+    setApplicationMessage(
+      data.message || "Application submitted successfully!"
+    );
+  } catch (error) {
+    setApplicationError(
+      error.message || "Failed to submit application."
+    );
+  } finally {
+    setApplying(false);
+   }
+  };
 
   if (loading) {
     return <div className="page"><h2>Loading internship...</h2></div>;
@@ -96,9 +131,21 @@ function InternshipDetails() {
           </div>
         </section>
 
-        <button className="apply-btn">
-          Apply Now
+        <button
+          className="apply-btn"
+          onClick={handleApply}
+          disabled={applying || hasApplied}
+        >
+          {applying ? "Applying..." : hasApplied ? "Already Applied" : "Apply Now"}
         </button>
+
+        {applicationMessage && (
+          <p className="success-message">{applicationMessage}</p>
+        )}
+
+        {applicationError && (
+          <p className="error-message">{applicationError}</p>
+        )}
 
       </div>
 

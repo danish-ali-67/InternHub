@@ -61,4 +61,15 @@ export const getMyApplications = async () => {
     }
 };
 
+export const applyToInternship = async (internshipId, coverLetter = "") => {
+    try {
+        const response = await api.post(
+            `/internships/${internshipId}/apply`,
+             { coverLetter });
+        return response.data;
+    } catch (error) {
+        throw error.response.data;
+    }
+};
+
 export default api;
