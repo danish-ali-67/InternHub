@@ -1048,3 +1048,21 @@ a {
   background: #dcfce7;
   color: #166534;
 }
+
+.empty-applications {
+  text-align: center;
+  padding: 35px 20px;
+  background: #f8fafc;
+  border-radius: 12px;
+}
+
+.empty-applications h3 {
+  color: #1e293b;
+  margin-bottom: 10px;
+}
+
+.empty-applications p {
+  color: #64748b;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}

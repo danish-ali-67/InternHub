@@ -42,6 +42,16 @@ export const fetchInternships = async () => {
         throw error.response.data;
     }
 };
+
+export const fetchInternshipById = async (id) => {
+    try {
+        const response = await api.get(`/internships/${id}`);
+        return response.data;
+    } catch (error) {
+        throw error.response?.data || error;
+    }
+};
+
 export const getMyApplications = async () => {
     try {
         const response = await api.get("/internships/my-applications");

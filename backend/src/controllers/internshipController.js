@@ -1,5 +1,6 @@
 
 import Internship from "../models/Internship.js";
+import mongoose from "mongoose";
 
 export const createInternship = async (req, res) => {
     try {
@@ -155,6 +156,46 @@ export const getAllInternships = async (req, res) => {
         console.error(error);
 
         res.status(500).json({
+            success: false,
+            message: "Server error.",
+        });
+    }
+};
+
+export const getInternshipById = async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        // Validate MongoDB ID
+        if (!mongoose.isValidObjectId(id)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid internship ID.",
+            });
+        }
+
+        // Find an open internship
+        const internship = await Internship.findOne({
+            _id: id,
+            status: "open",
+        });
+
+        if (!internship) {
+            return res.status(404).json({
+                success: false,
+                message: "Internship not found.",
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            internship,
+        });
+
+    } catch (error) {
+        console.error("Error fetching internship:", error);
+
+        return res.status(500).json({
             success: false,
             message: "Server error.",
         });

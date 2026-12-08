@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-function InternshipCard({ internship }) { // props concept
+function InternshipCard({ internship }) {
   return (
     <div className="internship-card">
 
@@ -18,18 +18,20 @@ function InternshipCard({ internship }) { // props concept
 
         <div className="internship-meta">
           <span>📍 {internship.location}</span>
-          <span>💼 {internship.type}</span>
           <span>⏱️ {internship.duration}</span>
+          <span>🛠️ {internship.skills?.slice(0, 3).join(", ") || "Skills not specified"}</span>
         </div>
 
         <div className="card-bottom">
 
           <span className="stipend">
-            {internship.stipend}
+            {internship.stipend > 0
+              ? `₹${internship.stipend}/month`
+              : "Unpaid"}
           </span>
 
           <Link
-            to={`/internships/${internship.id}`}
+            to={`/internships/${internship._id}`}
             className="view-btn"
           >
             View Details

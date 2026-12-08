@@ -1,7 +1,7 @@
 
 import express from "express";
 
-import { createInternship, getAllInternships } from "../controllers/internshipController.js";
+import { createInternship, getAllInternships, getInternshipById } from "../controllers/internshipController.js";
 
 import protect, { recruiterOnly } from "../middlewares/authMiddleware.js";
 
@@ -12,5 +12,7 @@ const router = express.Router();
 router.post("/", protect, recruiterOnly, createInternship);
 // Anyone can view all internships
 router.get("/", getAllInternships);
+// Anyone can view a specific internship
+router.get("/:id", getInternshipById);
 
 export default router;

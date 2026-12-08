@@ -97,7 +97,18 @@ const acceptedCount = applications.filter(
         ) : error ? (
            <p>{error}</p>
         ) : applications.length === 0 ? (
-           <p>You haven't applied to any internships yet.</p>
+            <div className="empty-applications">
+              <h3>No applications yet!</h3>
+
+              <p>
+                  You haven't applied to any internships.
+                  Start exploring opportunities and take your first step.
+              </p>
+
+              <Link to="/internships" className="dashboard-btn">
+                  Explore Internships
+              </Link>
+            </div>
         ) : (
            applications.map((app) => (
                <div className="application-card" key={app._id}>
@@ -110,6 +121,12 @@ const acceptedCount = applications.filter(
                             {app.status}
                         </span>
                    </p>
+                   <Link
+                      to={`/internships/${app.internship?._id}`}
+                      className="dashboard-btn"
+                  >
+                    View Internship
+                  </Link>
                </div>
             ))
          )}
