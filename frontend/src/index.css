@@ -1263,3 +1263,63 @@ a {
   background: #f5f3ff;
   border-color: #ddd6fe;
 }
+
+/* Application Card Layout */
+
+.application-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.application-card-header h3 {
+  font-size: 19px;
+  color: #174b78;
+  margin: 0;
+}
+
+.application-company {
+  font-size: 15px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 18px !important;
+}
+
+.application-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 25px;
+  margin-bottom: 18px;
+  padding: 12px 0;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.application-details p {
+  font-size: 14px;
+  color: #64748b;
+  margin: 0;
+}
+
+.application-card .dashboard-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.application-card .dashboard-btn:hover {
+  background: #174b78;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+

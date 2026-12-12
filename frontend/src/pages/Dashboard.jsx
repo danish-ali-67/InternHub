@@ -119,22 +119,39 @@ const acceptedCount = applications.filter(
         ) : (
            applications.map((app) => (
                <div className="application-card" key={app._id}>
-                   <h3>{app.internship?.title}</h3>
-                   <p>{app.internship?.company}</p>
-                   <p>Location: {app.internship?.location}</p>
-                   <p>Stipend: ₹{app.internship?.stipend}</p>
-                   <p>
-                      Status: <span className={`status-badge ${app.status}`}>
-                            {app.status}
-                        </span>
-                   </p>
-                   <Link
-                      to={`/internships/${app.internship?._id}`}
-                      className="dashboard-btn"
-                  >
-                    View Internship
-                  </Link>
-               </div>
+
+       <div className="application-card-header">
+       <h3>{app.internship?.title}</h3>
+
+       <span className={`status-badge ${app.status}`}>
+        {app.status}
+      </span>
+     </div>
+
+     <p className="application-company">
+        🏢 {app.internship?.company}
+    </p>
+
+     <div className="application-details">
+        <p>📍 {app.internship?.location}</p>
+        <p>
+  💰     {app.internship?.stipend > 0
+          ? `₹${app.internship.stipend}/month`
+           : "Unpaid"}
+        </p>
+        <p>
+          📅 Applied: {new Date(app.createdAt).toLocaleDateString("en-IN")}
+        </p>
+    </div>
+
+    <Link
+      to={`/internships/${app.internship?._id}`}
+      className="dashboard-btn"
+    >
+      View Internship →
+    </Link>
+
+   </div>
             ))
          )}
       </div>
