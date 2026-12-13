@@ -14,6 +14,7 @@ import Internships from "./pages/Internships";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import InternshipDetails from "./pages/InternshipDetails";
+import RecruiterDashboard from "./pages/RecruiterDashboard";
 
 function App() { 
   return (
@@ -48,10 +49,18 @@ function App() {
         <Route 
           path="/dashboard" 
           element={
-            <ProtectedRoute>
+            <ProtectedRoute allowedRole="student">
               <Dashboard />
             </ProtectedRoute>
           }  // Add a route AND it is protected dashboard
+        />
+        <Route
+          path="/recruiter/dashboard"
+          element={
+            <ProtectedRoute allowedRole="recruiter">
+              <RecruiterDashboard />
+            </ProtectedRoute>
+          }
         />
 
       </Routes>

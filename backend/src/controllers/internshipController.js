@@ -203,4 +203,134 @@ export const getInternshipById = async (req, res) => {
 };
 
 
+export const getMyInternships = async (req, res) => {
+    try {
+        const internships = await Internship.find({
+            postedBy: req.user.userId,
+        }).sort({ createdAt: -1 });
+
+        return res.status(200).json({
+            success: true,
+            count: internships.length,
+            internships,
+        });
+
+    } catch (error) {
+        console.error("Error fetching recruiter's internships:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Server error.",
+        });
+    }
+};
+
+export const closeInternship = async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        // Find the internship
+        const internship = await Internship.findById(id);
+
+        if (!internship) {
+            return res.status(404).json({
+                success: false,
+                message: "Internship not found."
+            });
+        }
+
+        // Check ownership
+        if (internship.postedBy.toString() !== req.user.userId) {
+            return res.status(403).json({
+                success: false,
+                message: "You are not authorized to close this internship."
+            });
+        }
+
+        // Close the internship
+        internship.status = "closed";
+        await internship.save();
+
+        return res.status(200).json({
+            success: true,
+            message: "Internship closed successfully.",
+            internship
+        });
+
+    } catch (error) {
+        console.error("Error closing internship:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Server error."
+        });
+    }
+};
+
+
+export const updateInternship = async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        const {
+            title,
+            company,
+            description,
+            location,
+            stipend,
+            duration,
+            skills,
+            deadline
+        } = req.body;
+
+        // 1. Find the internship
+        const internship = await Internship.findById(id);
+
+        if (!internship) {
+            return res.status(404).json({
+                success: false,
+                message: "Internship not found."
+            });
+        }
+
+        // 2. Check ownership
+        if (internship.postedBy.toString() !== req.user.userId) {
+            return res.status(403).json({
+                success: false,
+                message: "You are not authorized to edit this internship."
+            });
+        }
+
+        // 3. Update the fields
+        if (title !== undefined) internship.title = title;
+        if (company !== undefined) internship.company = company;
+        if (description !== undefined) internship.description = description;
+        if (location !== undefined) internship.location = location;
+        if (stipend !== undefined) internship.stipend = stipend;
+        if (duration !== undefined) internship.duration = duration;
+        if (skills !== undefined) internship.skills = skills;
+        if (deadline !== undefined) internship.deadline = deadline;
+
+        // 4. Save changes
+        await internship.save();
+
+        return res.status(200).json({
+            success: true,
+            message: "Internship updated successfully.",
+            internship
+        });
+
+    } catch (error) {
+        console.error("Error updating internship:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Server error."
+        });
+    }
+};
+
+
+
+
 

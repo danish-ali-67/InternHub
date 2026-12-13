@@ -182,3 +182,434 @@
     border-right-color: var(--border);
   }
 }
+
+
+/* ==============================
+   RECRUITER DASHBOARD
+============================== */
+
+.recruiter-dashboard {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 28px 50px;
+  color: #0f172a;
+}
+
+/* Welcome Hero */
+
+.recruiter-hero {
+  background: linear-gradient(120deg, #172554, #2563eb);
+  color: white;
+  padding: 42px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: 0 12px 30px rgba(37, 99, 235, 0.15);
+}
+
+.recruiter-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #bfdbfe;
+}
+
+.recruiter-hero h1 {
+  font-size: 32px;
+  margin: 14px 0 10px;
+  font-weight: 700;
+}
+
+.recruiter-hero p {
+  max-width: 550px;
+  line-height: 1.7;
+  color: #dbeafe;
+}
+
+.recruiter-hero-icon {
+  font-size: 65px;
+  background: rgba(255, 255, 255, 0.12);
+  width: 110px;
+  height: 110px;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Statistics */
+
+.recruiter-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin: 28px 0 42px;
+}
+
+.recruiter-stat-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 24px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.recruiter-stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+}
+
+.stat-icon {
+  font-size: 22px;
+}
+
+.recruiter-stat-card p {
+  color: #64748b;
+  font-size: 14px;
+  margin: 15px 0 8px;
+}
+
+.recruiter-stat-card h2 {
+  font-size: 30px;
+  color: #0f172a;
+}
+
+/* Listings Header */
+
+.recruiter-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.recruiter-section-header h2 {
+  font-size: 23px;
+  margin-bottom: 7px;
+}
+
+.recruiter-section-header p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.listing-count {
+  background: #eff6ff;
+  color: #2563eb;
+  padding: 9px 15px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Internship Cards */
+
+.recruiter-internship-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.recruiter-internship-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 24px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.recruiter-internship-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.07);
+}
+
+.internship-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.company-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  background: #dbeafe;
+  color: #2563eb;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.internship-status {
+  padding: 6px 12px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.internship-status.open {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.internship-status.closed {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.recruiter-internship-card h3 {
+  font-size: 19px;
+  margin-bottom: 7px;
+  color: #0f172a;
+}
+
+.internship-company {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.internship-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 22px 0;
+  color: #475569;
+  font-size: 14px;
+}
+
+.internship-card-footer {
+  border-top: 1px solid #f1f5f9;
+  padding-top: 15px;
+  display: flex;
+  justify-content: space-between;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+/* Loading, Error and Empty States */
+
+.recruiter-message,
+.recruiter-error {
+  padding: 25px;
+  background: white;
+  border-radius: 14px;
+}
+
+.recruiter-error {
+  color: #dc2626;
+}
+
+.recruiter-empty {
+  text-align: center;
+  padding: 55px 20px;
+  background: white;
+  border: 1px dashed #cbd5e1;
+  border-radius: 16px;
+}
+
+.recruiter-empty span {
+  font-size: 42px;
+}
+
+.recruiter-empty h3 {
+  margin: 15px 0 8px;
+}
+
+.recruiter-empty p {
+  color: #64748b;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+  .recruiter-dashboard {
+    padding: 0 18px 35px;
+    margin-top: 25px;
+  }
+
+  .recruiter-hero {
+    padding: 28px;
+  }
+
+  .recruiter-hero h1 {
+    font-size: 25px;
+  }
+
+  .recruiter-hero-icon {
+    width: 75px;
+    height: 75px;
+    font-size: 38px;
+  }
+
+  .recruiter-stats {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .recruiter-stat-card {
+    padding: 19px;
+  }
+
+  .recruiter-internship-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .recruiter-hero {
+    padding: 23px;
+  }
+
+  .recruiter-hero-icon {
+    display: none;
+  }
+
+  .recruiter-section-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .recruiter-internship-card {
+    padding: 19px;
+  }
+}
+/* Close Internship Button */
+
+.close-internship-btn {
+  background: #fff1f2;
+  color: #e11d48;
+  border: 1px solid #fecdd3;
+  padding: 9px 15px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.close-internship-btn:hover {
+  background: #e11d48;
+  color: white;
+  border-color: #e11d48;
+}
+
+.closed-label {
+  background: #f1f5f9;
+  color: #64748b;
+  padding: 8px 13px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+/* Edit Internship Form */
+.edit-internship-form {
+  background: #ffffff;
+  padding: 28px;
+  margin-bottom: 30px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.edit-internship-form h2 {
+  margin-bottom: 22px;
+  color: #0f172a;
+}
+
+.edit-internship-form form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.edit-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.edit-form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.edit-form-group input,
+.edit-form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+
+.edit-form-group input:focus,
+.edit-form-group textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.edit-form-group textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.edit-internship-form form button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.edit-internship-form form button[type="submit"] {
+  background: #2563eb;
+  color: white;
+}
+
+.edit-internship-form form button[type="button"] {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.internship-card-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.edit-internship-btn {
+  background: #dbeafe;
+  color: #1d4ed8;
+  border: none;
+  padding: 9px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.edit-internship-btn:hover {
+  background: #bfdbfe;
+}
+
+@media (max-width: 650px) {
+  .edit-internship-form form {
+    grid-template-columns: 1fr;
+  }
+
+  .edit-internship-form {
+    padding: 18px;
+  }
+}

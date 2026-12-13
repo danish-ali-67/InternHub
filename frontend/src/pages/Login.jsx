@@ -37,10 +37,15 @@ function Login() {
       console.log("Login successful:", response.data);
       
       login(response.data.user, response.data.token);
-      navigate("/Dashboard");  // redirects the user to the dashboard page after successful login
+      //Redirect based on user role
+      if (response.data.user.role === "recruiter") {
+        navigate("/recruiter/dashboard");
+      } else {
+        navigate("/Dashboard");
+      }
       // Store the token and user data in localStorage for session persistence
-      localStorage.setItem("token", response.data.token);
-      localStorage.setItem("user", JSON.stringify(response.data.user));
+      // localStorage.setItem("token", response.data.token);
+      // localStorage.setItem("user", JSON.stringify(response.data.user));
       
       setMessage(response.data.message || "Login successful! Redirecting...");
       } catch (error) {

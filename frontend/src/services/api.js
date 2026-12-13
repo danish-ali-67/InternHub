@@ -72,4 +72,31 @@ export const applyToInternship = async (internshipId, coverLetter = "") => {
     }
 };
 
+export const getMyInternships = async () => {
+    try {
+        const response = await api.get("/internships/my-internships");
+        return response.data;
+    } catch (error) {
+        throw error.response.data;
+    }
+};
+
+export const closeInternship = async (internshipId) => {
+    try {
+        const response = await api.patch(`/internships/${internshipId}/close`);
+        return response.data;
+    } catch (error) {
+        throw error.response?.data || error;
+    }
+};
+
+export const updateInternship = async (internshipId, updatedData) => {
+    try {
+        const response = await api.patch(`/internships/${internshipId}`, updatedData);
+        return response.data;
+    } catch (error) {
+        throw error.response?.data || error;
+    }
+};
+
 export default api;
