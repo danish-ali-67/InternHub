@@ -1,4 +1,4 @@
-
+import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import {
   getMyInternships,
@@ -7,6 +7,7 @@ import {
 } from "../services/api";
 
 function RecruiterDashboard() {
+  const navigate = useNavigate();
   const [internships, setInternships] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -149,6 +150,11 @@ function RecruiterDashboard() {
 
         <div className="recruiter-hero-icon">💼</div>
       </section>
+      <button
+        onClick={() => navigate("/recruiter/applicants")}
+      >
+         Manage Applicants
+      </button>
 
       {/* Statistics */}
       <section className="recruiter-stats">

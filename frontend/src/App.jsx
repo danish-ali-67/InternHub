@@ -15,6 +15,7 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import InternshipDetails from "./pages/InternshipDetails";
 import RecruiterDashboard from "./pages/RecruiterDashboard";
+import RecruiterApplicants from './pages/RecruiterApplicants';
 
 function App() { 
   return (
@@ -59,6 +60,14 @@ function App() {
           element={
             <ProtectedRoute allowedRole="recruiter">
               <RecruiterDashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/recruiter/applicants"
+          element={
+            <ProtectedRoute allowedRole="recruiter">
+               <RecruiterApplicants />
             </ProtectedRoute>
           }
         />

@@ -98,5 +98,34 @@ export const updateInternship = async (internshipId, updatedData) => {
         throw error.response?.data || error;
     }
 };
+// Fetch applications received by the recruiter
+export const getRecruiterApplicants = async () => {
+  try {
+    const response = await api.get(
+      "/internships/recruiter/applications"
+    );
+
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || error;
+  }
+};
+
+// Update application status
+export const updateApplicationStatus = async (
+  applicationId,
+  status
+) => {
+  try {
+    const response = await api.patch(
+      `/internships/applications/${applicationId}/status`,
+      { status }
+    );
+
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || error;
+  }
+};
 
 export default api;
