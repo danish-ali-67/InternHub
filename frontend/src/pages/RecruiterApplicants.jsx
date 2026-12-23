@@ -91,6 +91,7 @@ function RecruiterApplicants() {
     return matchesSearch && matchesStatus && matchesInternship;
  });
 
+  
   return (
     <div className="recruiter-applicants">
 
@@ -108,7 +109,6 @@ function RecruiterApplicants() {
       </div>
 
       <div className="applicant-stats">
-
         <div className="applicant-stat-card">
           <span>Total Applications</span>
           <h2>{applications.length}</h2>
@@ -128,11 +128,11 @@ function RecruiterApplicants() {
           <span>Accepted</span>
           <h2>{accepted}</h2>
         </div>
+
         <div className="applicant-stat-card">
           <span>Rejected</span>
           <h2>{rejected}</h2>
         </div>
-
       </div>
 
       <div className="applicants-section-header">
@@ -140,13 +140,15 @@ function RecruiterApplicants() {
           <h2>All Applications</h2>
           <p>Review and manage student applications.</p>
         </div>
+
         <input
-            type="text"
-            placeholder="Search by student name or email..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="applicant-search"
+          type="text"
+          placeholder="Search by student name or email..."
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          className="applicant-search"
         />
+
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
@@ -160,17 +162,17 @@ function RecruiterApplicants() {
         </select>
 
         <select
-         value={internshipFilter}
-         onChange={(e) => setInternshipFilter(e.target.value)}
-         className="applicant-filter"
+          value={internshipFilter}
+          onChange={(e) => setInternshipFilter(e.target.value)}
+          className="applicant-filter"
         >
           <option value="all">All Internships</option>
 
-         {uniqueInternships.map((internship) => (
-          <option key={internship._id} value={internship._id}>
-            {internship.title}
-          </option>
-         ))}
+          {uniqueInternships.map((internship) => (
+            <option key={internship._id} value={internship._id}>
+              {internship.title}
+            </option>
+          ))}
         </select>
 
         <span className="applicant-count">
@@ -201,106 +203,99 @@ function RecruiterApplicants() {
       )}
 
       {!loading && !error && applications.length > 0 && (
-        <div className="applicants-list">
+        <>
+          <div className="applicants-list">
 
-          {filteredApplications.map((application) => (
-            
-            <div className="applicant-card" key={application._id}>
+            {filteredApplications.map((application) => (
+              <div className="applicant-card" key={application._id}>
 
-              <div className="applicant-card-top">
+                <div className="applicant-card-top">
+                  <div className="applicant-avatar">
+                    {application.student?.name?.charAt(0).toUpperCase() || "S"}
+                  </div>
 
-                <div className="applicant-avatar">
-                  {application.student?.name?.charAt(0).toUpperCase() || "S"}
+                  <div className="applicant-info">
+                    <h3>{application.student?.name || "Student"}</h3>
+                    <p>{application.student?.email}</p>
+                  </div>
+
+                  <span className={`applicant-status ${application.status}`}>
+                    {application.status}
+                  </span>
                 </div>
 
-                <div className="applicant-info">
-                  <h3>{application.student?.name || "Student"}</h3>
-                  <p>{application.student?.email}</p>
+                <div className="applicant-internship-info">
+                  <span>APPLIED FOR</span>
+                  <h4>
+                    {application.internship?.title || "Internship"}
+                  </h4>
+                  <p>
+                    {application.internship?.company || "Company"}
+                  </p>
                 </div>
-
-                <span className={`applicant-status ${application.status}`}>
-                  {application.status}
-                </span>
-
-              </div>
-
-              <div className="applicant-internship-info">
-                <span>APPLIED FOR</span>
-                <h4>
-                  {application.internship?.title || "Internship"}
-                </h4>
-                <p>
-                  {application.internship?.company || "Company"}
+                <p className="applicant-applied-date">
+                  Applied on:{" "}
+                       {new Date(application.createdAt).toLocaleDateString("en-IN", {
+                        day: "numeric",
+                        month: "short",
+                        year: "numeric"
+                  })}
                 </p>
-              </div>
 
-              <div className="applicant-card-bottom">
+                <div className="applicant-card-bottom">
 
-                <span className="applicant-current-status">
-                  Status: <strong>{application.status}</strong>
-                </span>
+                  <div className="applicant-actions">
 
-                <div className="applicant-actions">
+                    <button
+                      className="shortlist-btn"
+                      disabled={application.status === "shortlisted"}
+                      onClick={() =>
+                        handleStatusChange(application._id, "shortlisted")
+                      }
+                    >
+                      Shortlist
+                    </button>
 
-                  <button
-                    className="shortlist-btn"
-                    disabled={application.status === "shortlisted"}
-                    onClick={() =>
-                      handleStatusChange(
-                        application._id,
-                        "shortlisted"
-                      )
-                    }
-                  >
-                    Shortlist
-                  </button>
+                    <button
+                      className="reject-btn"
+                      disabled={application.status === "rejected"}
+                      onClick={() =>
+                        handleStatusChange(application._id, "rejected")
+                      }
+                    >
+                      Reject
+                    </button>
 
-                  <button
-                    className="reject-btn"
-                    disabled={application.status === "rejected"}
-                    onClick={() =>
-                      handleStatusChange(
-                        application._id,
-                        "rejected"
-                      )
-                    }
-                  >
-                    Reject
-                  </button>
+                    <button
+                      className="accept-btn"
+                      disabled={application.status === "accepted"}
+                      onClick={() =>
+                        handleStatusChange(application._id, "accepted")
+                      }
+                    >
+                      Accept
+                    </button>
 
-                  <button
-                    className="accept-btn"
-                    disabled={application.status === "accepted"}
-                    onClick={() =>
-                      handleStatusChange(
-                        application._id,
-                        "accepted"
-                      )
-                    }
-                  >
-                    Accept
-                  </button>
-
+                  </div>
                 </div>
-              </div>
 
+              </div>
+            ))}
+
+          </div>
+
+          {filteredApplications.length === 0 && (
+            <div className="applicants-empty">
+              <h3>No matching applicants found</h3>
+              <p>Try changing your search or filters.</p>
             </div>
-          ))}
-            {!loading &&
-              !error &&
-              applications.length > 0 &&
-              filteredApplications.length === 0 && (
-               <div className="applicants-empty">
-               <h3>No matching applicants found</h3>
-               <p>Try changing your search or filters.</p>
-              </div>
-            )}
-
-        </div>
+          )}
+        </>
       )}
 
     </div>
   );
 }
+
 
 export default RecruiterApplicants;
