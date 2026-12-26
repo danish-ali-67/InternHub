@@ -1,4 +1,5 @@
 import User from "../models/User.js";
+import cloudinary from "../config/cloudinary.js";
 
 export const updateProfile = async (req, res) => {
   try {
@@ -72,11 +73,72 @@ export const updateProfile = async (req, res) => {
       },
     });
   } catch (error) {
-    console.error("Profile update error:", error);
 
     res.status(500).json({
       success: false,
       message: "Server error while updating profile.",
+    });
+  }
+};
+
+export const uploadResume = async (req, res) => {
+  try {
+    // Check whether a file was uploaded
+    if (!req.file) {
+      return res.status(400).json({
+        success: false,
+        message: "Please select a PDF file.",
+      });
+    }
+
+    // Find the logged-in user
+    const user = await User.findById(req.user.userId);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found.",
+      });
+    }
+
+    // Upload PDF to Cloudinary
+    const result = await new Promise((resolve, reject) => {
+      const stream = cloudinary.uploader.upload_stream(
+        {
+          resource_type: "raw",
+          folder: "internhub/resumes",
+          public_id: `${req.user.userId}-${Date.now()}.pdf`,
+        },
+        (error, result) => {
+          if (error) reject(error);
+          else resolve(result);
+        }
+      );
+
+      stream.end(req.file.buffer);
+    });
+
+    // Save Cloudinary URL in MongoDB
+    user.resume = result.secure_url;
+    await user.save();
+
+    return res.status(200).json({
+      success: true,
+      message: "Resume uploaded successfully.",
+      user: {
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        skills: user.skills,
+        resume: user.resume,
+      },
+    });
+  } catch (error) {
+    console.error("Resume upload error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to upload resume.",
     });
   }
 };

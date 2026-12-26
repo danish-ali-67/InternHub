@@ -34,14 +34,17 @@ function Login() {
         password,
         });
 
-      console.log("Login successful:", response.data);
       
+      if (!response.data.token || !response.data.user) {
+         throw new Error("Invalid login response from server.");
+      }
+
       login(response.data.user, response.data.token);
       //Redirect based on user role
       if (response.data.user.role === "recruiter") {
         navigate("/recruiter/dashboard");
       } else {
-        navigate("/Dashboard");
+        navigate("/dashboard");
       }
       // Store the token and user data in localStorage for session persistence
       // localStorage.setItem("token", response.data.token);
@@ -60,11 +63,6 @@ function Login() {
     } finally {
       setLoading(false);
     }
-
-    console.log("Login Data:", {
-      email,
-      password,
-    });
   };
 
   return (

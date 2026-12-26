@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { getMyApplications } from "../services/api";
+// import { getMyProfile } from "../services/api";
 
 function Dashboard() {
   const { user } = useAuth();
@@ -25,6 +26,19 @@ function Dashboard() {
 
     fetchApplications();
   }, []);
+
+//   useEffect(() => {
+//   const testProfile = async () => {
+//     try {
+//       const data = await getMyProfile();
+//       console.log("Profile API:", data);
+//     } catch (error) {
+//       console.log("Profile API error:", error);
+//     }
+//   };
+
+//   testProfile();
+// }, []);
 // add status counts here
 const pendingCount = applications.filter(
     (app) => app.status === "pending"

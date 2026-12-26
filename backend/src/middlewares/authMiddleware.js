@@ -1,4 +1,3 @@
-
 import jwt from "jsonwebtoken";
 
 const protect = (req, res, next) => {
@@ -15,7 +14,13 @@ const protect = (req, res, next) => {
 
     // Extract the token from "Bearer <token>"
     const token = authHeader.split(" ")[1];
-
+//     console.log("Backend token parts:", token?.split(".").length);
+// console.log("Backend token length:", token?.length);
+// console.log("Backend token has whitespace:", /\s/.test(token || ""));
+//     console.log("Authorization header received:", !!authHeader);
+//     console.log("Bearer format valid:", authHeader.startsWith("Bearer "));
+//     console.log("Token received:", !!token);
+//     console.log("JWT secret available:", !!process.env.JWT_SECRET);
     // Verify the token using the backend secret
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
@@ -25,6 +30,7 @@ const protect = (req, res, next) => {
     next();
     // router.get("/me", verifyToken, getMe);
   } catch (error) {
+    console.log("JWT Error:", error.name, error.message);
     return res.status(401).json({
       success: false,
       message: "Invalid or expired token.",

@@ -127,5 +127,37 @@ export const updateApplicationStatus = async (
     throw error.response?.data || error;
   }
 };
+// Fetch logged-in user's profile
+export const getMyProfile = async () => {
+    try {
+        const response = await api.get("/users/me");
+        return response.data;
+    } catch(error){
+        throw error.response?.data || error;
+    }
+};
+// Update logged-in user's profile
+export const updateMyProfile = async (profileData) => {
+    try {
+        const response = await api.patch("/users/profile", profileData);
+        return response.data;
+    } catch (error){
+        throw error.response?.data || error;
+    }
+};
+
+export const uploadResume = async (formData) => {
+  try {
+    const response = await api.post("/users/resume", formData, {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    });
+
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || error;
+  }
+};
 
 export default api;
